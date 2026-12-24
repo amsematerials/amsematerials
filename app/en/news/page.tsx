@@ -1,7 +1,10 @@
+import { pageMetadata } from "@/data/siteMetadata";
 // app/news/page.tsx (Server Component)
 import PageEnter from "@/components/PageEnter";
 import { Suspense } from "react";
 import NewsClient from "./NewsClient";
+
+export const metadata = pageMetadata("en", "/news/");
 
 export const dynamic = "force-static";
 

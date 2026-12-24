@@ -1,8 +1,11 @@
+import { pageMetadata } from "@/data/siteMetadata";
 import Image from "next/image";
 import SectionStatic from "@/components/SectionStatic";
 import PageEnter from "@/components/PageEnter";
 import { publications } from "@/data/publications.en";
 import CoverImage from "@/components/CoverImage";
+
+export const metadata = pageMetadata("en", "/publications/");
 
 export default function PublicationsPage() {
   const sorted = [...publications].sort((a, b) => b.id - a.id);

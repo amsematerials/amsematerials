@@ -1,4 +1,7 @@
+import { pageMetadata } from "@/data/siteMetadata";
 import Section from "@/components/Section";
+
+export const metadata = pageMetadata("en", "/research/");
 
 export default function ResearchPage() {
   return (

@@ -63,7 +63,7 @@ export default function LanguageMenu() {
           "transition origin-top-right",
           open
             ? "opacity-100 translate-y-0 pointer-events-auto scale-100"
-            : "opacity-0 -translate-y-1 pointer-events-none scale-95",
+            : "invisible opacity-0 -translate-y-1 pointer-events-none scale-95",
         ].join(" ")}
       >
         <div className="p-1">

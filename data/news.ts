@@ -17,6 +17,19 @@ export type NewsItem = {
 // ✅ 기존에 있던 배열 이름이 newsItems라면 유지
 export const newsItems: NewsItem[] = [
   {
+    slug: "park-amse-cocrni",
+    category: "news",
+    title: "CoCrNi MEA 논문\nEngineering Failure\nAnalysis 게재",
+    date: "2026.12.24",
+    thumbnail: "/images/news/news-261224.jpg",
+    excerpt: " ",
+    content: [
+      { type: "p", text: "CoCrNi MEA EFA 논문 최종 게재에 성공했습니다." },
+      { type: "p", text: "" },
+    ],
+  },
+
+  {
     slug: "amse-KSMPEspring-2026",
     category: "news",
     title: "2026 춘계 기계가공학회 참석",

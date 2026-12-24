@@ -17,6 +17,19 @@ export type NewsItem = {
 // ✅ 기존에 있던 배열 이름이 newsItems라면 유지
 export const newsItems: NewsItem[] = [
   {
+    slug: "park-amse-cocrni",
+    category: "news",
+    title: "CoCrNi MEA Paper\nPublished in Engineering\nFailure Analysis",
+    date: "2026.12.24",
+    thumbnail: "/images/news/news-261224.jpg",
+    excerpt: " ",
+    content: [
+      { type: "p", text: "Our research paper on CoCrNi medium-entropy alloys (MEAs) has been successfully published in Engineering Failure Analysis." },
+      { type: "p", text: "" },
+    ],
+  },
+
+  {
     slug: "amse-KSMPEspring-2026",
     category: "news",
     title: "Attending the 2026 Spring KSMPE",

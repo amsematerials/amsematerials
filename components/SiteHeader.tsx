@@ -1,160 +1,212 @@
 "use client";
 
+import BrandLogos from "./BrandLogos";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
 import LanguageMenu from "./LanguageMenu";
-import { useEffect, useRef, useState } from "react";
 
-function withPrefix(path: string, prefix: string) {
-  if (!prefix) return path;
-  if (path === "/") return "/en";
-  return `${prefix}${path}`;
+const navigation = [
+  { label: "News & media", path: "/news" },
+  { label: "Publications", path: "/publications" },
+  { label: "Members", path: "/members" },
+  { label: "Photo", path: "/board" },
+  { label: "Contact", path: "/contact" },
+];
+
+function MembersMenu({
+  prefix,
+  mobile = false,
+  onNavigate,
+}: {
+  prefix: string;
+  mobile?: boolean;
+  onNavigate?: () => void;
+}) {
+  const id = useId();
+  const pathname = usePathname().replace(/\/$/, "");
+  const menu = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    function closeOutside(event: PointerEvent) {
+      if (event.target instanceof Node && !menu.current?.contains(event.target)) setOpen(false);
+    }
+    document.addEventListener("pointerdown", closeOutside);
+    return () => document.removeEventListener("pointerdown", closeOutside);
+  }, [open]);
+
+  return (
+    <div
+      ref={menu}
+      className={mobile ? "border-b border-white/10" : "relative"}
+      onPointerEnter={(event) => {
+        if (!mobile && event.pointerType === "mouse") setOpen(true);
+      }}
+      onPointerLeave={(event) => {
+        if (!mobile && event.pointerType === "mouse" && !menu.current?.contains(document.activeElement)) {
+          setOpen(false);
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          event.stopPropagation();
+          setOpen(false);
+          button.current?.focus();
+        }
+      }}
+    >
+      <button
+        type="button"
+        ref={button}
+        className={`flex items-center gap-1.5 hover:text-white ${mobile ? "w-full justify-between py-3" : ""}`}
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={(event) => {
+          const mouse = event.detail > 0 && window.matchMedia("(hover: hover)").matches;
+          setOpen((value) => (!mobile && mouse) || !value);
+        }}
+      >
+        Members <span aria-hidden="true" className="text-xs text-white/60">▾</span>
+      </button>
+      <div
+        id={id}
+        hidden={!open}
+        className={mobile ? "pb-2 pl-3" : "absolute left-0 top-full w-36 pt-2"}
+      >
+        <div className={mobile ? "" : "rounded-xl border border-white/15 bg-black/95 p-1 shadow-lg"}>
+          {[
+            { label: "Current", path: "/members" },
+            { label: "Alumni", path: "/members/alumni" },
+          ].map(({ label, path }) => {
+            const href = prefix + path;
+            return (
+              <Link
+                key={path}
+                href={href}
+                aria-current={pathname === href ? "page" : undefined}
+                onClick={() => {
+                  setOpen(false);
+                  onNavigate?.();
+                }}
+                className="block rounded-lg px-3 py-2 hover:bg-white/10 hover:text-white aria-[current=page]:text-white"
+              >
+                {label}
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export default function SiteHeader() {
   const pathname = usePathname();
-  const isEn = pathname === "/en" || pathname.startsWith("/en/");
-  const prefix = isEn ? "/en" : "";
+  return <Header key={pathname} prefix={pathname === "/en" || pathname.startsWith("/en/") ? "/en" : ""} />;
+}
 
+function Header({ prefix }: { prefix: string }) {
   const [open, setOpen] = useState(false);
-  const panelRef = useRef<HTMLDivElement | null>(null);
+  const hamburger = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
 
-  /* ✅ 페이지 이동 시 메뉴 자동 닫기 */
-  useEffect(() => {
+  function closeMenu() {
     setOpen(false);
-  }, [pathname]);
+    hamburger.current?.focus();
+  }
 
-  /* ✅ 메뉴 열리면 body 스크롤 완전 차단 */
   useEffect(() => {
     if (!open) return;
-
-    const prev = document.body.style.overflow;
+    closeButton.current?.focus();
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    function closeOnDesktop(event: MediaQueryListEvent) {
+      if (event.matches) setOpen(false);
+    }
+    desktop.addEventListener("change", closeOnDesktop);
     return () => {
-      document.body.style.overflow = prev;
+      document.body.style.overflow = previousOverflow;
+      desktop.removeEventListener("change", closeOnDesktop);
     };
   }, [open]);
 
-  /* ================= HEADER ================= */
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-black/60 backdrop-blur">
-      <nav className="w-full px-6 py-3 flex items-center">
-        {/* LEFT: 로고 */}
-        <Link href={withPrefix("/", prefix)} className="flex items-center shrink-0">
-          <Image
-            src="/logo-amse-s.png"
-            alt="AMSE"
-            width={160}
-            height={32}
-            priority
-            className="h-6 w-auto opacity-90"
-          />
-        </Link>
+    <>
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-black/60 backdrop-blur">
+        <nav aria-label="Main navigation" className="flex w-full items-center gap-2 px-3 py-3 sm:px-6">
+          <BrandLogos header />
 
-        {/* RIGHT */}
-        <div className="ml-auto flex items-center gap-3 md:gap-6">
-          {/* 데스크탑 메뉴 */}
-          <div className="hidden md:flex gap-7 text-sm text-white/80">
-            <Link href={withPrefix("/news", prefix)} className="hover:text-white">News &amp; media</Link>
-            <Link href={withPrefix("/publications", prefix)} className="hover:text-white">Publications</Link>
-            <Link href={withPrefix("/members", prefix)} className="hover:text-white">Members</Link>
-            <Link href={withPrefix("/board", prefix)} className="hover:text-white">Photo</Link>
-            <Link href={withPrefix("/contact", prefix)} className="hover:text-white">Contact</Link>
+          <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-6">
+            <div className="hidden gap-7 text-sm text-white/80 lg:flex">
+              {navigation.map(({ label, path }) =>
+                path === "/members" ? <MembersMenu key={path} prefix={prefix} /> : (
+                  <Link key={path} href={prefix + path} className="hover:text-white">{label}</Link>
+                )
+              )}
+            </div>
+            <button
+              type="button"
+              ref={hamburger}
+              onClick={() => setOpen(true)}
+              className="grid size-9 place-items-center rounded-full border border-white/15 bg-white/5 text-white/85 lg:hidden"
+              aria-label="Open menu"
+              aria-expanded={open}
+            >
+              ☰
+            </button>
+            <LanguageMenu />
           </div>
+        </nav>
+      </header>
 
-          {/* 모바일 햄버거 */}
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            className="md:hidden w-9 h-9 grid place-items-center rounded-full
-                       border border-white/15 bg-white/5 text-white/85"
-            aria-label="Open menu"
-          >
-            ☰
-          </button>
-
-          <LanguageMenu />
-        </div>
-      </nav>
-
-      {/* ================= MOBILE SLIDE MENU ================= */}
       {open && (
-        <div className="fixed inset-0 z-[60]">
-          {/* 어두운 배경 (클릭 시 닫힘) */}
-          <button
-            type="button"
-            className="absolute inset-0 bg-black/80"
-            aria-label="Close menu backdrop"
-            onClick={() => setOpen(false)}
-          />
-
-          {/* 슬라이드 패널 */}
+        <div className="fixed inset-0 z-[60] lg:hidden" onKeyDown={(event) => {
+          if (event.key === "Escape") closeMenu();
+        }}>
+          <button type="button" tabIndex={-1} className="absolute inset-0 bg-black/80" aria-label="Close menu backdrop" onClick={closeMenu} />
           <div
-            ref={panelRef}
-            style={{
-              paddingTop: "env(safe-area-inset-top)",
-              paddingBottom: "env(safe-area-inset-bottom)",
-            }}
-            className="
-              fixed top-0 right-0 z-[70]
-              h-[100dvh] w-[78vw] max-w-[360px]
-              bg-[#0b0b0c] border-l border-white/10
-              flex flex-col
-            "
+            className="fixed right-0 top-0 z-[70] flex h-dvh w-[78vw] max-w-[360px] flex-col overflow-y-auto border-l border-white/10 bg-[#0b0b0c] pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
           >
-            {/* 상단 */}
-            <div className="px-6 pt-6 pb-4 flex justify-between items-center">
-              <span className="text-xs tracking-[0.3em] uppercase text-white/70">
-                Menu
-              </span>
+            <div className="flex items-center justify-between px-6 pb-4 pt-6">
+              <span className="text-xs uppercase tracking-[0.3em] text-white/70">Menu</span>
               <button
-                onClick={() => setOpen(false)}
-                className="w-9 h-9 grid place-items-center rounded-full
-                           border border-white/15 bg-white/5 text-white/85"
+                type="button"
+                ref={closeButton}
+                onClick={closeMenu}
+                className="grid size-9 place-items-center rounded-full border border-white/15 bg-white/5 text-white/85"
                 aria-label="Close menu"
               >
                 ✕
               </button>
             </div>
-
-            <div className="h-px bg-white/10 mx-6" />
-
-            {/* 메뉴 */}
-            <div className="px-6 py-5 flex flex-col text-white/85">
-              {[
-                ["News & media", "/news"],
-                ["Publications", "/publications"],
-                ["Members", "/members"],
-                ["Photo", "/board"],
-                ["Contact", "/contact"],
-              ].map(([label, path]) => (
-                <Link
-                  key={path}
-                  href={withPrefix(path, prefix)}
-                  onClick={() => setOpen(false)}
-                  className="py-3 border-b border-white/10 hover:text-white"
-                >
-                  {label}
-                </Link>
-              ))}
-            </div>
-
-            {/* 하단 */}
-            <div className="mt-auto px-6 pb-8">
-              <div className="h-px bg-white/10 mb-4" />
-              <div className="text-xs text-white/55 leading-relaxed">
-                AMSE Laboratory <br />
-                Changwon National University
-              </div>
+            <div className="mx-6 h-px bg-white/10" />
+            <nav aria-label="Mobile menu" className="flex flex-col px-6 py-5 text-white/85">
+              {navigation.map(({ label, path }) =>
+                path === "/members" ? <MembersMenu key={path} prefix={prefix} mobile onNavigate={closeMenu} /> : (
+                  <Link key={path} href={prefix + path} onClick={closeMenu} className="border-b border-white/10 py-3 hover:text-white">
+                    {label}
+                  </Link>
+                )
+              )}
+            </nav>
+            <div className="mt-auto px-6 pb-8 text-xs leading-relaxed text-white/55">
+              <div className="mb-4 h-px bg-white/10" />
+              AMSE Laboratory <br />
+              Changwon National University
             </div>
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }

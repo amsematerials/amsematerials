@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/data/siteMetadata";
 import SectionStatic from "@/components/SectionStatic";
 import PageEnter from "@/components/PageEnter"
 
@@ -42,15 +43,17 @@ function InfoRow({
   );
 }
 
+export const metadata = pageMetadata("en", "/contact/");
+
 export default function ContactPage() {
   const university =
     "School of Mechanical Engineering, Changwon National University";
   const email = "yoonsm@changwon.ac.kr";
   const phone = "+82) 055-213-3623";
   const address =
-    "Changwon National University, Changwon, Republic of Korea (Building 50 Room 105)";
+    "Changwon National University, Changwon, Republic of Korea (Building 85, Room 303)";
 
-  const placeQuery = "창원대학교 공대실험1동"
+  const placeQuery = "창원대학교 종합교육관"
 
   const googleMapLink =
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(placeQuery)}&hl=en`;
@@ -85,7 +88,7 @@ export default function ContactPage() {
                   <InfoRow
                     label="Phone"
                     value={phone}
-                    href={`tel:${phone.replace(/\s/g, "")}`}
+                    href="tel:+82552133623"
                     icon={<span>☎️</span>}
                   />
                   <InfoRow

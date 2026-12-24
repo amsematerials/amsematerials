@@ -1,3 +1,4 @@
+import { newsMetadata } from "@/data/siteMetadata";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -5,6 +6,11 @@ import { NEWS, getNewsBySlug } from "@/data/news.en";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  return newsMetadata("en", slug);
+}
 
 export function generateStaticParams() {
   return NEWS.map((n) => ({ slug: n.slug }));

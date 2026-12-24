@@ -11,6 +11,51 @@ export type Publication = {
 
 export const publications: Publication[] = [
   {
+    id: 45,
+    year: "2027",
+    authors: "Chanui Park, Sungmin Yoon",
+    title: "Coupled effects of grain structure, strain rate, and temperature on the deformation mechanisms of CoCrNi medium-entropy alloy: A molecular dynamics study",
+    venue: "Engineering Failure Analysis",
+    doiUrl: "https://doi.org/10.1016/j.engfailanal.2026.111766",
+    cover: "/journals/efa.jpg"
+  },
+  {
+    id: 44,
+    year: "2026",
+    authors: "Tae Hwan Jang, Joohan Jo, Dogyun Byeon, Yong Suk Oh, Sungmin Yoon",
+    title: "Effect of graphite nanoplatelet content on the friction and wear properties of basalt fiber-reinforced polymer composites",
+    venue: "Results in Engineering",
+    doiUrl: "https://doi.org/10.1016/j.rineng.2026.111625",
+    cover: "/journals/rie.jpg"
+  },
+  {
+    id: 43,
+    year: "2026",
+    authors: "Minheon Chu, Dogyun Byeon, Sungmin Yoon",
+    title: "High-Temperature  Compressive  Behavior  of  Nanocrystalline  Ni  via Molecular  Dynamics:  The  Effect  of  Grain  Size  at  the  Nanoscale",
+    venue: "Journal of the Korean Society of Manufacturing Process Engineers",
+    doiUrl: "https://doi.org/10.14775/ksmpe.2026.25.8.132",
+    cover: "/journals/ksmpe.jpg"
+  },
+  {
+    id: 42,
+    year: "2026",
+    authors: "Shaojie Gu, Sungmin Yoon, Jeongwon Hur, Chang Liu, Yanhong Peng, Yi Cui, Yasuhiro Kimura, Yasuyuki Morita, Yuhki Toku, Yang Ju",
+    title: "Rapid Relief of Strain Hardening in Cold-rolled Ti-15V-3Cr-3Sn-3Al Alloy using High-density Pulsed Electric Current",
+    venue: "Journal of the Korean Society of Manufacturing Process Engineers",
+    doiUrl: "https://doi.org/10.14775/ksmpe.2026.25.7.001",
+    cover: "/journals/ksmpe.jpg"
+  },
+  {
+    id: 41,
+    year: "2026",
+    authors: "Shaojie Gu, Xiaoming Yu, Yanhong Peng, Lusheng Wang, Sungmin Yoon, Yi Cui, Yasuhiro Kimura, Yasuyuki Morita, Yuhki Toku, Yang Ju",
+    title: "Thermal and Athermal Effects of High-Density Pulsed Electric Current on Strain-Hardening Relief in Cold-Rolled A6061 Under Liquid Nitrogen",
+    venue: "Journal of Manufacturing and Materials Processing",
+    doiUrl: "https://doi.org/10.3390/jmmp10060189",
+    cover: "/journals/jmmp.jpg"
+  },
+  {
     id: 40,
     year: "2026",
     authors: "Peiyao Sheng, Wenzhi Yang, Shaojie Gu, Sungmin Yoon, Zengtao Chen, Yi Cui",
@@ -259,7 +304,7 @@ export const publications: Publication[] = [
     authors: "Chang Liu, Shaojie Gu, Xinming Yan, Sungmin Yoon, Yasuhiro Kimura, Yuhki Toku, Yang Ju",
     title: "Rapid Microstructure Modification of Additively Manufactured Ni-Based Superalloy Using High-Density Pulsed Electric Current",
     venue: "SSRN",
-    doiUrl: "http://dx.doi.org/10.2139/ssrn.4434853",
+    doiUrl: "https://doi.org/10.2139/ssrn.4434853",
     cover: "/journals/ssrn.jpg"
   },
   {
